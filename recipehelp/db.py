@@ -661,6 +661,6 @@ def get_user_preferences(user_id: int) -> dict[str, list]:
                 WHERE ung.user_id = %s;
                 """, (user_id,)
             )
-            user_data["nutrition_goals"] = cur.fetchall()
+            user_data["Nutrition Goals"] = cur.fetchall()
 
     return user_data
