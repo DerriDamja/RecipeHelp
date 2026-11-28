@@ -46,7 +46,6 @@ def add_user(email: str, display_name: str) -> int:
     
     user_id = db.insert_user(clean_email, display_name)
     return user_id
-    
 
 
 def add_user_diets(user_id: int, diet_ids: list[int]) -> None:
@@ -77,7 +76,7 @@ def add_user_ingredient_pref(
     pref = _make_preference(preference)
     db.insert_user_ingredient_pref(user_id, ingredient_id, pref)
 
-
+ 
 def add_user_nutrition_goal(
         user_id: int,
         nutrient_id: int,
@@ -94,3 +93,12 @@ def add_user_nutrition_goal(
         min_quantity,
         max_quantity,
     )
+
+
+def add_sample_users() -> None:
+    db.execute_sql_script("sample_users.sql")
+
+
+def get_user_rundown(user_id: int) -> dict[str, list]:
+    """Provides a rundown of user information and preferences"""
+    return db.get_user_preferences(user_id)
