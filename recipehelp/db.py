@@ -599,11 +599,11 @@ def get_property_map(
 def get_user_preferences(user_id: int) -> dict[str, list]:
     """Fetches all preferences and nutrition goals for a user"""
     user_data = {
-        "diets": [],
-        "health_labels": [],
-        "cuisine_prefs": [],
-        "ingredient_prefs": [],
-        "nutrition_goals": [],
+        "Diets": [],
+        "Health Labels": [],
+        "Cuisine Preferences": [],
+        "Ingredient Preferences": [],
+        "Nutrition Goals": [],
     }
 
     with get_connection() as conn:
@@ -617,7 +617,7 @@ def get_user_preferences(user_id: int) -> dict[str, list]:
                 WHERE ud.user_id = %s;
                 """, (user_id,)
             )
-            user_data["diets"] = [row[0] for row in cur.fetchall()]
+            user_data["Diets"] = [row[0] for row in cur.fetchall()]
 
             # Health Labels
             cur.execute(
@@ -628,18 +628,18 @@ def get_user_preferences(user_id: int) -> dict[str, list]:
                 WHERE uhl.user_id = %s;
                 """, (user_id,)
             )
-            user_data["health_labels"] = [row[0] for row in cur.fetchall()]
+            user_data["Health Labels"] = [row[0] for row in cur.fetchall()]
 
             # Cuisines Preferences
             cur.execute(
                 """
                 SELECT c.cuisine_name, ucp.preference
                 FROM user_cuisine_preferences ucp
-                JOIN cuisines c ON ucp.cuisine_id = cuisine_id
+                JOIN cuisines c ON ucp.cuisine_id = c.cuisine_id
                 WHERE ucp.user_id = %s;
                 """, (user_id,)
             )
-            user_data["cuisine_prefs"] = cur.fetchall()
+            user_data["Cuisine Preferences"] = cur.fetchall()
 
             # Ingredient Preferences
             cur.execute(
@@ -650,7 +650,7 @@ def get_user_preferences(user_id: int) -> dict[str, list]:
                 WHERE uip.user_id = %s;
                 """, (user_id,)
             )
-            user_data["ingredient_prefs"] = cur.fetchall()
+            user_data["Ingredient Preferences"] = cur.fetchall()
 
             # Nutrition Goals
             cur.execute(
