@@ -1,6 +1,5 @@
 """Handles CLI interactions"""
 import typer
-from typing import Optional
 from recipehelp import db, setup, users
 
 
@@ -30,15 +29,28 @@ user_app = typer.Typer(
     help="CLI for managing users in RecipeHelp.",
     no_args_is_help=True,
 )
+testing_app = typer.Typer(
+    name="test",
+    help="CLI for testing and analyzing RecipeHelp",
+    no_args_is_help=True,
+)
 app.add_typer(recipe_app)
 app.add_typer(user_app)
+app.add_typer(testing_app)
 
 
+# Main Commands
 @recipe_app.command("setup")
 def app_setup(from_dump: bool = True) -> None:
     setup.main(from_dump)
 
 
+@recipe_app.command("recommend")
+def recommend() -> None:
+    raise NotImplementedError
+
+
+# User Commands
 @user_app.command("create")
 def add_user() -> None:
     typer.echo("-- Create a new user --\n")
@@ -193,5 +205,39 @@ def add_user_nutrition_goal(email: str) -> None:
         typer.echo(f"Issue: {e}")
 
 
+@user_app.command("rundown")
+def user_rundown(email: str) -> None:
+    typer.echo(f"-- User Rundown: {email} --")
+    user_id = users.get_id_by_email(email)
+    user_data = users.get_user_rundown(user_id)
+    for property, property_list in user_data.items():
+        typer.echo(f"{property}:")
+        if len(property_list) <= 0:
+            typer.echo("Empty")
+            continue
+        for item in property_list:
+            if isinstance(item, tuple):
+                if not item:
+                    continue
+                main_item, *sub_items = item
+                typer.echo(f"- {main_item} ({", ".join(map(str, sub_items))})")
+            else:
+                typer.echo(f"- {item}")
+
+
+# Testing Commands
+@testing_app.command("users")
+def add_sample_users() -> None:
+    if not typer.confirm("Are you sure you would like to add sample users?"):
+       raise typer.Abort()
+
+    users.add_sample_users()
+    typer.echo("Successfully added sample users!")
+
+
 def main() -> None:
     app()
+
+
+if __name__ == "__main__":
+    main()
