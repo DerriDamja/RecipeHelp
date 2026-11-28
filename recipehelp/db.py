@@ -594,3 +594,73 @@ def get_property_map(
             )
             cur.execute(query)
             return {name: id for id, name in cur.fetchall()}
+
+
+def get_user_preferences(user_id: int) -> dict[str, list]:
+    """Fetches all preferences and nutrition goals for a user"""
+    user_data = {
+        "diets": [],
+        "health_labels": [],
+        "cuisine_prefs": [],
+        "ingredient_prefs": [],
+        "nutrition_goals": [],
+    }
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            # Diets
+            cur.execute(
+                """
+                SELECT d.diet_name
+                FROM user_diets ud
+                JOIN diets d ON ud.diet_id = d.diet_id
+                WHERE ud.user_id = %s;
+                """, (user_id,)
+            )
+            user_data["diets"] = [row[0] for row in cur.fetchall()]
+
+            # Health Labels
+            cur.execute(
+                """
+                SELECT hl.health_label_name
+                FROM user_health_labels uhl
+                JOIN health_labels hl ON uhl.health_label_id = hl.health_label_id
+                WHERE uhl.user_id = %s;
+                """, (user_id,)
+            )
+            user_data["health_labels"] = [row[0] for row in cur.fetchall()]
+
+            # Cuisines Preferences
+            cur.execute(
+                """
+                SELECT c.cuisine_name, ucp.preference
+                FROM user_cuisine_preferences ucp
+                JOIN cuisines c ON ucp.cuisine_id = cuisine_id
+                WHERE ucp.user_id = %s;
+                """, (user_id,)
+            )
+            user_data["cuisine_prefs"] = cur.fetchall()
+
+            # Ingredient Preferences
+            cur.execute(
+                """
+                SELECT i.ingredient_name, uip.preference
+                FROM user_ingredient_preferences uip
+                JOIN ingredients i ON uip.ingredient_id = i.ingredient_id
+                WHERE uip.user_id = %s;
+                """, (user_id,)
+            )
+            user_data["ingredient_prefs"] = cur.fetchall()
+
+            # Nutrition Goals
+            cur.execute(
+                """
+                SELECT n.nutrient_name, ung.min_quantity, ung.max_quantity
+                FROM user_nutrition_goals ung
+                JOIN nutrients n ON ung.nutrient_id = n.nutrient_id
+                WHERE ung.user_id = %s;
+                """, (user_id,)
+            )
+            user_data["nutrition_goals"] = cur.fetchall()
+
+    return user_data
