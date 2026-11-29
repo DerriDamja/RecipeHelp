@@ -85,7 +85,7 @@ docker compose down -v
 ```
 
 #### 6. Set up the application
-Set up the database and application by running the setup command:
+Set up the database and application by running the setup command. Note that this may take a few minutes:
 
 ```bash
 python recipehelp.py setup
@@ -99,3 +99,81 @@ python recipehelp.py test users
 
 After running these setup commands, you've completed setup, and can begin using the CLI!
 
+### CLI Usage Guide
+
+RecipeHelp offers various commands to interact with the system and find recipes.
+
+Create a new user account (interactive):
+```bash
+python recipehelp.py user create
+```
+
+Add a new user diet (interactive):
+```bash
+python recipehelp.py user diet {email}
+```
+
+Add a new user health label (interactive):
+```bash
+python recipehelp.py user health {email}
+```
+
+Add a new user cuisine preference (interactive):
+```bash
+python recipehelp.py user cuisine {email}
+```
+
+Add a new user ingredient preference (interactive):
+```bash
+python recipehelp.py user ingredient {email}
+```
+
+Add a new user nutrition goal (interactive):
+```bash
+python recipehelp.py user nutrition {email}
+```
+
+View user information:
+```bash
+python recipehelp.py user rundown {email}
+```
+
+Recommend Recipes:
+```bash
+python recipehelp.py recommend {email}
+```
+
+Search highest protein recipes:
+```bash
+python recipehelp.py protein
+```
+
+Search highest protein vegan recipes:
+```bash
+python recipehelp.py "vegan protein"
+```
+
+Search entrees using a specific ingredient:
+```bash
+python recipehelp.py entree {ingredient name, ex: zucchini}
+```
+
+Search low-sugar desserts:
+```bash
+python recipehelp.py desserts
+```
+
+Search beverages:
+```bash
+python recipehelp.py beverages
+```
+
+Setup:
+```bash
+python recipehelp.py setup
+```
+
+Adding synthetic user data:
+```bash
+python recipehelp.py test users
+```
