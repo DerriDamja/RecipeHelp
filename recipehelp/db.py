@@ -55,7 +55,7 @@ def get_connection(retries: int = 10, delay: float = 5.0, **kwargs) -> psycopg.C
     raise RuntimeError("Could not connect to PostgreSQL.")
 
 
-def execute_sql_script(filename: str, params: dict = {}) -> list:
+def execute_sql_script(filename: str, params: dict = {}, fetch_res: bool = True) -> list[tuple] | None:
     """Executes a SQL script located under {PROJECT}/sql/ given a file name"""
     with get_connection() as conn:
         sql_file = SQL_PATH / filename
@@ -68,7 +68,8 @@ def execute_sql_script(filename: str, params: dict = {}) -> list:
         sql = cast(LiteralString, sql)
         with conn.cursor() as cur:
             cur.execute(query=sql, params=params)
-            return cur.fetchall()
+            if fetch_res:
+                return cur.fetchall()
 
 
 def _prepare_df(df: pd.DataFrame) -> pd.DataFrame:
