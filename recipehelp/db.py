@@ -55,7 +55,7 @@ def get_connection(retries: int = 10, delay: float = 5.0, **kwargs) -> psycopg.C
     raise RuntimeError("Could not connect to PostgreSQL.")
 
 
-def execute_sql_script(filename: str) -> None:
+def execute_sql_script(filename: str, params: dict = {}) -> list:
     """Executes a SQL script located under {PROJECT}/sql/ given a file name"""
     with get_connection() as conn:
         sql_file = SQL_PATH / filename
@@ -66,7 +66,9 @@ def execute_sql_script(filename: str) -> None:
         sql = sql_file.read_text(encoding="utf-8")
         # SQL should be static and provided by the repo
         sql = cast(LiteralString, sql)
-        conn.execute(query=sql)
+        with conn.cursor() as cur:
+            cur.execute(query=sql, params=params)
+            return cur.fetchall()
 
 
 def _prepare_df(df: pd.DataFrame) -> pd.DataFrame:
