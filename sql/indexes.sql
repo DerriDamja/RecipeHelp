@@ -7,7 +7,7 @@ CREATE INDEX recipe_meal_types_meal_type ON recipe_meal_types(meal_type_id, reci
 CREATE INDEX recipe_dish_types_dish_type ON recipe_dish_types(dish_type_id, recipe_id);
 
 -- Nutrients --
-CREATE INDEX recipe_nutrients_by_nutrient_qty ON recipe_nutrient(nutrient_id, quantity);
+CREATE INDEX recipe_nutrients_by_nutrient_qty ON recipe_nutrients(nutrient_id, quantity);
 
 -- User Preferences --
 CREATE INDEX user_ing_pref_exclude ON user_ingredient_preferences(user_id, ingredient_id)
