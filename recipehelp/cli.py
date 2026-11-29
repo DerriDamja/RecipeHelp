@@ -1,6 +1,6 @@
 """Handles CLI interactions"""
 import typer
-from recipehelp import db, setup, users, recommend
+from recipehelp import db, search, setup, users
 
 
 def _make_id_add_list(map: dict[str, int], add_list: list[str]) -> list[int]:
@@ -41,18 +41,18 @@ app.add_typer(testing_app)
 
 # Main Commands
 @recipe_app.command("setup")
-def app_setup(from_dump: bool = True) -> None:
-    setup.main(from_dump)
+def app_setup(from_dump: bool = True, sample_users: bool = False) -> None:
+    setup.main(from_dump, sample_users)
 
 
 @recipe_app.command("recommend")
 def recommend_recipes(email: str, nutrition_breakdown: bool = False) -> None:
     user_id = users.get_id_by_email(email)
-    recipes = recommend.recommend_by_user_pref(user_id)
+    recipes = search.search_recommendations(user_id)
     if not recipes:
         typer.echo("No matching recipes found.")
         return
-
+    
     for i, recipe in enumerate(recipes):
         (
             recipe_id,
@@ -79,6 +79,110 @@ def recommend_recipes(email: str, nutrition_breakdown: bool = False) -> None:
             if not quantity:
                 continue
             typer.echo(f"{nutrient}: {quantity:.3f}")
+
+
+@recipe_app.command("protein")
+def search_protein() -> None:
+    recipes = search.search_high_protein()
+
+    for i, recipe in enumerate(recipes):
+        (
+            recipe_id,
+            recipe_name,
+            source_name,
+            source_url,
+            servings,
+            protein_quantity,
+            unit,
+        ) = recipe
+
+        typer.echo(f"\nRecipe {i+1}: {recipe_name}")
+        typer.echo(f"This recipe serves {float(servings):.1f} people")
+        typer.echo(f"This recipe is from {source_name}. Explore it at:")
+        typer.echo(f"{source_url}")
+        typer.echo(f"This recipe contains {protein_quantity} {unit} of protein")
+
+
+@recipe_app.command("vegan protein")
+def search_vegan_protein() -> None:
+    recipes = search.search_high_protein_vegan()
+
+    for i, recipe in enumerate(recipes):
+        (
+            recipe_id,
+            recipe_name,
+            source_name,
+            source_url,
+            servings,
+            protein_quantity,
+            unit,
+        ) = recipe
+
+        typer.echo(f"\nRecipe {i+1}: {recipe_name}")
+        typer.echo(f"This recipe serves {float(servings):.1f} people")
+        typer.echo(f"This recipe is from {source_name}. Explore it at:")
+        typer.echo(f"{source_url}")
+        typer.echo(f"This recipe contains {protein_quantity} {unit} of protein")
+
+
+@recipe_app.command("entree")
+def search_entree_with_ing(ingredient: str) -> None:
+    recipes = search.search_entrees_with_ings(ingredient)
+
+    for i, recipe in enumerate(recipes):
+        (
+            recipe_id,
+            recipe_name,
+            source_name,
+            source_url,
+            servings,
+        ) = recipe
+
+        typer.echo(f"\nRecipe {i+1}: {recipe_name}")
+        typer.echo(f"This recipe serves {float(servings):.1f} people")
+        typer.echo(f"This recipe is from {source_name}. Explore it at:")
+        typer.echo(f"{source_url}")
+
+
+@recipe_app.command("dessert")
+def search_low_sugar_desserts() -> None:
+    recipes = search.search_low_sugar_desserts()
+
+    for i, recipe in enumerate(recipes):
+        (
+            recipe_id,
+            recipe_name,
+            source_name,
+            source_url,
+            servings,
+            sugar_quantity,
+            unit,
+        ) = recipe
+
+        typer.echo(f"\nRecipe {i+1}: {recipe_name}")
+        typer.echo(f"This recipe serves {float(servings):.1f} people")
+        typer.echo(f"This recipe is from {source_name}. Explore it at:")
+        typer.echo(f"{source_url}")
+        typer.echo(f"This recipe contains {sugar_quantity} {unit} of sugar.")
+
+
+@recipe_app.command("beverages")
+def search_beverages() -> None:
+    recipes = search.search_beverages()
+
+    for i, recipe in enumerate(recipes):
+        (
+            recipe_id,
+            recipe_name,
+            source_name,
+            source_url,
+            servings,
+        ) = recipe
+
+        typer.echo(f"\nRecipe {i+1}: {recipe_name}")
+        typer.echo(f"This recipe serves {float(servings):.1f} people")
+        typer.echo(f"This recipe is from {source_name}. Explore it at:")
+        typer.echo(f"{source_url}")
 
 
 # User Commands

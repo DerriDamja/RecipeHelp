@@ -129,7 +129,6 @@ WHERE
     )
 
 ORDER BY
-    recommendation_score DESC,
-    r.recipe_name ASC
+    recommendation_score DESC
 
-LIMIT 3;
+LIMIT 10;

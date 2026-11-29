@@ -31,11 +31,21 @@ def setup_ingest() -> None:
     print("[SETUP] Successfully added DB indexes.")
 
 
-def main(from_dump: bool = True) -> None:
+def setup_sample_users() -> None:
+    print("[SETUP] Setting up sample users...")
+    db.execute_sql_script("sample_users.sql")
+    print("[SETUP] Successfully added sample users")
+
+
+def main(from_dump: bool = True, sample_users: bool = False) -> None:
     if from_dump:
         setup_dump()
     else:
         setup_ingest()
+
+    if sample_users:
+        setup_sample_users()
+
     print("[SETUP] Setup is complete.")
 
 
