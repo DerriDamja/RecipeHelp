@@ -6,18 +6,12 @@ This involves:
 - Initializing and populating the database
 - Adding database indexes
 """
-from recipehelp import db, ingest
-
-
-def setup_dump() -> None:
-    print("[SETUP] Setting up from dump...")
-    db.execute_sql_script("dump.sql")
-    print("[SETUP] Successfully initialized from dump.")
+from recipehelp import db, ingest, users
 
 
 def setup_ingest() -> None:
     print("[SETUP] Setting up from recipe dataset...")
-    db.execute_sql_script("schema.sql")
+    db.execute_sql_script("schema.sql", fetch_res=False)
     print("[SETUP] Successfully initialized DB tables.")
     print("[SETUP] Fetching recipe database. This may take a second...")
     df = ingest.fetch_dataset()
@@ -27,21 +21,18 @@ def setup_ingest() -> None:
     print("[SETUP] Populating database. This may take a second...")
     db.insert_bundle(transformed)
     print("[SETUP] Successfully populated DB.")
-    db.execute_sql_script("indexes.sql")
+    db.execute_sql_script("indexes.sql", fetch_res=False)
     print("[SETUP] Successfully added DB indexes.")
 
 
 def setup_sample_users() -> None:
     print("[SETUP] Setting up sample users...")
-    db.execute_sql_script("sample_users.sql")
+    users.add_sample_users()
     print("[SETUP] Successfully added sample users")
 
 
-def main(from_dump: bool = True, sample_users: bool = False) -> None:
-    if from_dump:
-        setup_dump()
-    else:
-        setup_ingest()
+def main(sample_users: bool = False) -> None:
+    setup_ingest()
 
     if sample_users:
         setup_sample_users()

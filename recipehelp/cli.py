@@ -41,8 +41,8 @@ app.add_typer(testing_app)
 
 # Main Commands
 @recipe_app.command("setup")
-def app_setup(from_dump: bool = True, sample_users: bool = False) -> None:
-    setup.main(from_dump, sample_users)
+def app_setup(sample_users: bool = False) -> None:
+    setup.main(sample_users)
 
 
 @recipe_app.command("recommend")
