@@ -144,7 +144,7 @@ def search_entree_with_ing(ingredient: str) -> None:
         typer.echo(f"{source_url}")
 
 
-@recipe_app.command("dessert")
+@recipe_app.command("desserts")
 def search_low_sugar_desserts() -> None:
     recipes = search.search_low_sugar_desserts()
 
