@@ -78,7 +78,7 @@ Note: To stop the service later, you may run:
 docker compose down
 ```
 
-Note: To stop the service later and remove their persisted container data (such as database contents), you may run:
+Note: To stop the service later and remove persisted container data, such as database content, you may run:
 
 ```bash
 docker compose down -v
