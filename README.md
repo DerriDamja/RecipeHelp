@@ -97,6 +97,8 @@ If you would like to add synthetic user data after setup, you may also run:
 python recipehelp.py test users
 ```
 
+This will add example users such as: "alice@example.com", "mark@example.com", and more. You may find all example users and their information in `RecipeHelp/sql/sample_users.sql`
+
 After running these setup commands, you've completed setup, and can begin using the CLI!
 
 ### CLI Usage Guide
