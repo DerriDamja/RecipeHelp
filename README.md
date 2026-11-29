@@ -91,13 +91,7 @@ Set up the database and application by running the setup command:
 python recipehelp.py setup
 ```
 
-If you would like to add synthetic user data during setup, you may instead run:
-
-```bash
-python recipehelp.py setup --sample-users
-```
-
-If you would like to add synthetic user data AFTER setup, you may also run:
+If you would like to add synthetic user data after setup, you may also run:
 
 ```bash
 python recipehelp.py test users
