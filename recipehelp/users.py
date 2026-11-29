@@ -96,7 +96,7 @@ def add_user_nutrition_goal(
 
 
 def add_sample_users() -> None:
-    db.execute_sql_script("sample_users.sql")
+    db.execute_sql_script("sample_users.sql", fetch_res=False)
 
 
 def get_user_rundown(user_id: int) -> dict[str, list]:
