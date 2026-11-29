@@ -14,11 +14,11 @@ INSERT INTO users (email, display_name) VALUES
 ('jack@example.com', 'Jack');
 
 INSERT INTO user_diets (user_id, diet_id) VALUES
-(1,4), (2,1), (2,3), (3,2), (3,4), (4,1), (5,3),
-(6,2), (7,4), (8,1), (9,2), (9,3), (10,4);
+(1,4), (2,1), (3,2), (4,1), (5,3),
+(6,2), (7,4), (8,1), (9,2), (10,4);
 
 INSERT INTO user_health_labels (user_id, health_label_id) VALUES
-(1,4), (2,1), (2,3), (3,2), (3,4), (4,1), (5,3),
+(1,4), (2,1), (3,2), (3,4), (4,1), (5,3),
 (6,2), (7,4), (8,1), (9,2), (9,3), (10,4);
 
 INSERT INTO user_cuisine_preferences (user_id, cuisine_id, preference) VALUES
