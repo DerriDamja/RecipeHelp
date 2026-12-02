@@ -41,18 +41,18 @@ app.add_typer(testing_app)
 
 # Main Commands
 @recipe_app.command("setup")
-def app_setup(sample_users: bool = False) -> None:
-    setup.main(sample_users)
+def app_setup(sample_users: bool = False, add_indexes: bool = True) -> None:
+    setup.main(sample_users, add_indexes)
 
 
 @recipe_app.command("recommend")
-def recommend_recipes(email: str, nutrition_breakdown: bool = False) -> None:
+def recommend_recipes(email: str, nutrition_breakdown: bool = False, show_score: bool = False) -> None:
     user_id = users.get_id_by_email(email)
     recipes = search.search_recommendations(user_id)
     if not recipes:
         typer.echo("No matching recipes found.")
         return
-    
+
     for i, recipe in enumerate(recipes):
         (
             recipe_id,
@@ -61,13 +61,16 @@ def recommend_recipes(email: str, nutrition_breakdown: bool = False) -> None:
             source_url,
             servings,
             nutrients,
-            *_,
+            recommendation_score,
         ) = recipe
 
         typer.echo(f"\nRecommendation {i+1}: {recipe_name}")
         typer.echo(f"This recipe serves {float(servings):.1f} people")
         typer.echo(f"This recipe is from {source_name}. Explore it at:")
         typer.echo(f"{source_url}")
+        if show_score:
+            typer.echo(f"Recommendation Score: {recommendation_score}")
+
         if not isinstance(nutrients, dict):
             continue
 

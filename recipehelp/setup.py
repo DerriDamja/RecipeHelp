@@ -21,8 +21,6 @@ def setup_ingest() -> None:
     print("[SETUP] Populating database. This may take a second...")
     db.insert_bundle(transformed)
     print("[SETUP] Successfully populated DB.")
-    db.execute_sql_script("indexes.sql", fetch_res=False)
-    print("[SETUP] Successfully added DB indexes.")
 
 
 def setup_sample_users() -> None:
@@ -31,11 +29,20 @@ def setup_sample_users() -> None:
     print("[SETUP] Successfully added sample users")
 
 
-def main(sample_users: bool = False) -> None:
+def setup_indexes() -> None:
+    print("[SETUP] Setting up DB indexes...")
+    db.execute_sql_script("indexes.sql", fetch_res=False)
+    print("[SETUP] Successfully added DB indexes.")
+
+
+def main(sample_users: bool = False, add_indexes: bool = True) -> None:
     setup_ingest()
 
     if sample_users:
         setup_sample_users()
+
+    if add_indexes:
+        setup_indexes()
 
     print("[SETUP] Setup is complete.")
 
