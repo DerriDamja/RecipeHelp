@@ -12,7 +12,7 @@ candidate_recipes AS (
             SELECT 1 FROM user_health_labels uhl
             WHERE uhl.user_id = %(user_id)s
             AND NOT EXISTS (SELECT 1 FROM recipe_health_labels rhl WHERE rhl.recipe_id = r.recipe_id AND rhl.health_label_id = uhl.health_label_id)
-        )        
+        )
         AND NOT EXISTS (
             SELECT 1 FROM recipe_ingredients ri
             JOIN user_ingredient_preferences uip ON uip.ingredient_id = ri.ingredient_id
@@ -24,11 +24,12 @@ candidate_recipes AS (
             WHERE ucp.user_id = %(user_id)s AND ucp.preference = 'EXCLUDE' AND rc.recipe_id = r.recipe_id
         )
         AND NOT EXISTS (
-            SELECT 1 FROM user_nutrition_goals g WHERE g.user_id = %(user_id)s
+            SELECT 1 FROM user_nutrition_goals g
             LEFT JOIN recipe_nutrients rn ON rn.nutrient_id = g.nutrient_id AND rn.recipe_id = r.recipe_id
-            WHERE rn.recipe_id IS NULL 
-               OR (g.min_quantity IS NOT NULL AND rn.quantity < g.min_quantity)
-               OR (g.max_quantity IS NOT NULL AND rn.quantity > g.max_quantity)
+            WHERE g.user_id = %(user_id)s
+                AND (rn.recipe_id IS NULL
+                OR (g.min_quantity IS NOT NULL AND rn.quantity < g.min_quantity)
+                OR (g.max_quantity IS NOT NULL AND rn.quantity > g.max_quantity))
         )
 ),
 
@@ -54,8 +55,7 @@ SELECT
     r.servings,
     -- Aggregate recipe nutrients into JSONB
     (SELECT jsonb_object_agg(nd.nutrient_name, rn.quantity) 
-        FROM recipe_nutrients rn JOIN nutrients nd ON nd.nutrient_id = rn.nutrient_id 
-        WHERE rn.recipe_id = s.recipe_id) AS nutrition,
+        FROM recipe_nutrients rn JOIN nutrients nd ON nd.nutrient_id = rn.nutrient_id  WHERE rn.recipe_id = s.recipe_id) AS nutrition,
     s.recommendation_score
 FROM scored_candidates s
 JOIN recipes r ON r.recipe_id = s.recipe_id
