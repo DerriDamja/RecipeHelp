@@ -179,3 +179,14 @@ Adding synthetic user data:
 ```bash
 python recipehelp.py test users
 ```
+
+### Evaluation
+
+If you would like to evaluate any SQL queries yourself, you may use the provided evaluation scripts located under `sql/evaluate/`. These may be executed in the PostgreSQL database, provided that the database has been set up and populated.
+
+For reproducible evaluation of the recommendation query, I recommend adding sample users to ensure that the recommendation runs for the same example user. You may do this using the "test users" command outlined in the [CLI Usage Guide](#cli-usage-guide)
+
+To enter the database and execute SQL queries manually, you may enter the container via:
+```bash
+docker exec -it recipe-postgres psql -U {YOUR USER FROM .env} -d recipehelp
+```
