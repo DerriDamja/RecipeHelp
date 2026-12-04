@@ -12,7 +12,7 @@ JOIN dish_types dt ON rdt.dish_type_id = dt.dish_type_id
 JOIN recipe_nutrients rn ON r.recipe_id = rn.recipe_id
 JOIN nutrients n ON rn.nutrient_id = n.nutrient_id
 WHERE rn.quantity IS NOT NULL
-  AND LOWER(dt.dish_type_name) = 'desserts'
-  AND LOWER(n.nutrient_name) = 'sugars'
+    AND LOWER(dt.dish_type_name) = 'desserts'
+    AND LOWER(n.nutrient_name) = 'sugars'
 ORDER BY COALESCE(rn.quantity, 0) ASC
 LIMIT 10;
