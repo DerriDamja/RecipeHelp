@@ -37,11 +37,11 @@ scored_candidates AS (
     SELECT 
         cr.recipe_id,
         -- 3 "points" per liked ingredient in recipe
-        3 * (SELECT COUNT(DISTINCT ri.ingredient_id) FROM recipe_ingredients ri 
+        3 * (SELECT COUNT(ri.ingredient_id) FROM recipe_ingredients ri 
             JOIN user_ingredient_preferences uip ON uip.ingredient_id = ri.ingredient_id
             WHERE ri.recipe_id = cr.recipe_id AND uip.user_id = %(user_id)s AND uip.preference = 'LIKE') +
         -- 2 "points" for liked cuisine in recipe
-        2 * (SELECT COUNT(DISTINCT rc.cuisine_id) FROM recipe_cuisines rc 
+        2 * (SELECT COUNT(rc.cuisine_id) FROM recipe_cuisines rc 
             JOIN user_cuisine_preferences ucp ON ucp.cuisine_id = rc.cuisine_id
             WHERE rc.recipe_id = cr.recipe_id AND ucp.user_id = %(user_id)s AND ucp.preference = 'LIKE') AS recommendation_score
     FROM candidate_recipes cr
