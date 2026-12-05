@@ -91,6 +91,12 @@ Set up the database and application by running the setup command. Note that this
 python recipehelp.py setup
 ```
 
+If you do not want indexes to be automatically added, you may instead run:
+
+```bash
+python recipehelp.py setup --no-add-indexes
+```
+
 If you would like to add synthetic user data after setup, you may also run:
 
 ```bash
